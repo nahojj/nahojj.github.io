@@ -508,6 +508,13 @@
     .aurora i { animation: none; }
     .trail-drawn, .run-drawn { filter: none; }
     .js:not(.rm) .tech-title.on { animation: sign-pop .8s cubic-bezier(.2,1.4,.4,1); }
+    /* the plot twist area: the northern lights hold still on their own layer, the sign gets a lighter glow and
+       stops buzzing once lit, and the fireplace keeps its flames but not the pulsing room glow and sparks */
+    .aurora-sep svg { will-change: transform; }
+    .tech-title { text-shadow: 0 0 4px #fff, 0 0 14px #22d3ee, 0 0 34px rgba(139,92,246,.75); }
+    .js:not(.rm) .tech-title.on .ch.buzz { animation: ch-on .9s steps(1, end) var(--d) forwards; }
+    .fire .glow { animation: none; }
+    .scene .spark { display: none; }
   }
   .tech-title.offscreen, .tech-title.offscreen .ch { animation-play-state: paused !important; }
 </style>
@@ -1234,8 +1241,8 @@ function revealVisible() {
   const SCENES = { north: NORTH, ride: RIDE, fire: FIRE };
   // After the last chapter, the northern lights ripple across the page as a divider before the work chapters.
   const AURORA = `<g>
-      ${[[44, '.32', true], [1.4, '1', false]].map(([sw, so, soft]) => `<path class="sep-band" d="M-40,160 C160,100 300,200 460,140 S700,80 840,150" stroke="url(#aur2)" stroke-width="${sw}" stroke-opacity="${so}"${soft ? ' filter="url(#soft)"' : ''}>${reduce ? '' : '<animate attributeName="d" dur="14s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40,160 C160,100 300,200 460,140 S700,80 840,150;M-40,140 C180,190 320,110 480,170 S720,120 840,130;M-40,160 C160,100 300,200 460,140 S700,80 840,150"/>'}</path>`).join('')}
-      <path class="sep-band" d="M-40,205 C200,160 360,240 560,190 S760,160 840,200" stroke="url(#aur2)" stroke-width="26" stroke-opacity=".18" filter="url(#soft)">${reduce ? '' : '<animate attributeName="d" dur="19s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40,205 C200,160 360,240 560,190 S760,160 840,200;M-40,190 C220,230 380,170 580,215 S780,190 840,180;M-40,205 C200,160 360,240 560,190 S760,160 840,200"/>'}</path>
+      ${[[44, '.32', true], [1.4, '1', false]].map(([sw, so, soft]) => `<path class="sep-band" d="M-40,160 C160,100 300,200 460,140 S700,80 840,150" stroke="url(#aur2)" stroke-width="${sw}" stroke-opacity="${so}"${soft ? ' filter="url(#soft)"' : ''}>${reduce || phone ? '' : '<animate attributeName="d" dur="14s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40,160 C160,100 300,200 460,140 S700,80 840,150;M-40,140 C180,190 320,110 480,170 S720,120 840,130;M-40,160 C160,100 300,200 460,140 S700,80 840,150"/>'}</path>`).join('')}
+      <path class="sep-band" d="M-40,205 C200,160 360,240 560,190 S760,160 840,200" stroke="url(#aur2)" stroke-width="26" stroke-opacity=".18" filter="url(#soft)">${reduce || phone ? '' : '<animate attributeName="d" dur="19s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40,205 C200,160 360,240 560,190 S760,160 840,200;M-40,190 C220,230 380,170 580,215 S780,190 840,180;M-40,205 C200,160 360,240 560,190 S760,160 840,200"/>'}</path>
       ${Array.from({ length: 24 }, (_, i) => `<circle class="star" cx="${(i * 197) % 800}" cy="${(i * 53) % 150 + 70}" r="${i % 4 ? 0.9 : 1.6}" fill="#f1f5f9" style="--t:${2 + (i % 4)}s; animation-delay:-${i % 5}s"/>`).join('')}
     </g>`;
   $('.story-steps').insertAdjacentHTML('afterend', `<div class="aurora-sep" id="plot-twist"><svg viewBox="0 70 800 180" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" aria-hidden="true">${DEFS}${AURORA}</svg><h2 class="tech-title" aria-label="Plot twist: it's still about me."><span aria-hidden="true">${['Plot twist:', 'It\'s still about me.'].map((line, l) => `<span class="ln">${line.split(' ').map((word, wi, words) => `<span class="w">${[...word].map((c, ci) => { const i = words.slice(0, wi).join(' ').length + (wi ? 1 : 0) + ci; return `<span class="ch${(l * 7 + i) % 9 === 4 ? ' buzz' : ''}" style="--d:${((((l * 10 + i) * 37) % 11) / 11 * 0.9).toFixed(2)}s">${c}</span>`; }).join('')}</span>`).join(' ')}</span>`).join('')}</span></h2></div>`);
