@@ -500,6 +500,16 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .reveal { opacity: 1; }
   }
+  /* phones: the expensive effects step down. The dock gets a solid background instead of blurring the moving page
+     behind it, the glow blobs stop drifting, glowing lines lose their blur, and the neon sign keeps its flicker
+     but not the colour cycle and glitch */
+  @media (max-width: 900px) {
+    header::before { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(12,14,22,.94); }
+    .aurora i { animation: none; }
+    .trail-drawn, .run-drawn { filter: none; }
+    .js:not(.rm) .tech-title.on { animation: sign-pop .8s cubic-bezier(.2,1.4,.4,1); }
+  }
+  .tech-title.offscreen, .tech-title.offscreen .ch { animation-play-state: paused !important; }
 </style>
 </head>
 <body>
@@ -760,6 +770,7 @@ const fmtDate = s => s ? new Date(`${s}-01T00:00:00`).toLocaleDateString('en-US'
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const phone = matchMedia('(max-width: 700px)').matches; // lighter scenes on small screens
 $('#year').textContent = new Date().getFullYear();
 
 // Career: the run home. Oldest job at the top, each stop a harder run, Bookspot is the cabin at the bottom.
@@ -1119,8 +1130,8 @@ function revealVisible() {
     </g>`;
 
   const SKY = `<g class="sky-art">
-      ${Array.from({ length: 60 }, (_, i) => `<circle class="star" cx="${(i * 197) % 820}" cy="${(i * 89) % 330 + 20}" r="${i % 4 ? 0.9 : 1.7}" fill="#f1f5f9" stroke="none" style="--t:${2 + (i % 4)}s; animation-delay:-${i % 5}s"/>`).join('')}
-      ${Array.from({ length: 70 }, (_, i) => `<g class="fall" style="--dy:${460 + (i % 5) * 24}px; animation-duration:${10 + (i % 7)}s; animation-delay:-${((i * 0.7) % 15).toFixed(1)}s"><circle class="sway" cx="${(i * 131) % 820}" cy="${10 + ((i * 53) % 90)}" r="${(0.9 + (i % 3) * 0.6).toFixed(1)}" fill="#f8fafc" stroke="none" style="animation-duration:${(2.4 + (i % 4) * 0.7).toFixed(1)}s; animation-delay:-${i % 3}s"/></g>`).join('')}
+      ${Array.from({ length: phone ? 30 : 60 }, (_, i) => `<circle class="star" cx="${(i * 197) % 820}" cy="${(i * 89) % 330 + 20}" r="${i % 4 ? 0.9 : 1.7}" fill="#f1f5f9" stroke="none" style="--t:${2 + (i % 4)}s; animation-delay:-${i % 5}s"/>`).join('')}
+      ${Array.from({ length: phone ? 24 : 70 }, (_, i) => `<g class="fall" style="--dy:${460 + (i % 5) * 24}px; animation-duration:${10 + (i % 7)}s; animation-delay:-${((i * 0.7) % 15).toFixed(1)}s"><circle class="sway" cx="${(i * 131) % 820}" cy="${10 + ((i * 53) % 90)}" r="${(0.9 + (i % 3) * 0.6).toFixed(1)}" fill="#f8fafc" stroke="none" style="animation-duration:${(2.4 + (i % 4) * 0.7).toFixed(1)}s; animation-delay:-${i % 3}s"/></g>`).join('')}
     </g>`;
 
   const NORTH = `<g class="sc sc-north">
@@ -1235,6 +1246,8 @@ function revealVisible() {
       io.disconnect();
     }
   }, { threshold: 0.6 }).observe(techTitle);
+  // The glow cycle and glitch repaint big text every frame: pause them while the sign is off screen.
+  new IntersectionObserver(([e]) => techTitle.classList.toggle('offscreen', !e.isIntersecting)).observe(techTitle);
   const steps = [...document.querySelectorAll('.story-step')];
   steps.forEach(step => {
     const art = SCENES[step.dataset.scene];
@@ -1377,15 +1390,29 @@ document.querySelectorAll('main section').forEach(s => spy.observe(s));
 
 // Header state
 const header = $('header'), footer = $('footer');
+let scrollQueued = false, lastBottom = '', lastSy = '';
 function onScroll() {
-  // The dock rides up with the footer instead of covering it ('bottom', not a transform, so the phone menu stays fixed to the screen).
-  const overlap = innerHeight - footer.getBoundingClientRect().top;
-  header.style.bottom = overlap > 0 ? `${18 + overlap}px` : '';
-  header.classList.toggle('scrolled', scrollY > 20);
-  $('#home').style.setProperty('--sy', Math.min(1, scrollY / innerHeight).toFixed(3));
+  scrollQueued = false;
+  // Reads first (reveal checks and the footer), then writes, so the browser lays out once per frame.
   revealVisible();
+  const overlap = innerHeight - footer.getBoundingClientRect().top;
+  // The dock rides up with the footer instead of covering it ('bottom', not a transform, so the phone menu stays fixed to the screen).
+  const bottom = overlap > 0 ? `${18 + overlap}px` : '';
+  if (bottom !== lastBottom) {
+    header.style.bottom = lastBottom = bottom;
+  }
+  header.classList.toggle('scrolled', scrollY > 20);
+  const sy = Math.min(1, scrollY / innerHeight).toFixed(3);
+  if (sy !== lastSy) {
+    $('#home').style.setProperty('--sy', lastSy = sy);
+  }
 }
-addEventListener('scroll', onScroll, { passive: true });
+addEventListener('scroll', () => {
+  if (!scrollQueued) {
+    scrollQueued = true;
+    requestAnimationFrame(onScroll);
+  }
+}, { passive: true });
 addEventListener('resize', onScroll);
 
 // Mobile menu
@@ -1540,6 +1567,10 @@ if (finePointer && !reduce) {
       }
     });
     requestAnimationFrame(frame);
+  }
+  // Touch screens have no pointer to follow, so skip the per-frame loop (the gradient just stays still).
+  if (!finePointer) {
+    return;
   }
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
