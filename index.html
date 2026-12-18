@@ -420,7 +420,8 @@
   .run-sign { display: inline-flex; align-items: center; gap: 12px; margin: 10px 0 14px; padding: 10px 16px; border-radius: 10px; background: var(--pc); color: #fff;
     font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 800; letter-spacing: -.01em; box-shadow: 0 14px 34px -14px var(--pc), inset 0 0 0 1px rgba(255,255,255,.18); }
   .pm { flex: none; width: 14px; height: 14px; background: #fff; }
-  .pm.green { border-radius: 50%; } .pm.black { rotate: 45deg; width: 12px; height: 12px; }
+  .pm.green { border-radius: 50%; } .pm.black { rotate: 45deg; width: 12px; height: 12px; } .pm.school { background: #07080c; border-radius: 3px; }
+  .school .run-sign { color: #07080c; }
   .home .run-sign { background: var(--grad); color: #07080c; }
   .home .pm { border-radius: 2px; background: #07080c; clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
   .now { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(74,222,128,.16); color: var(--green); border: 1px solid rgba(74,222,128,.3); vertical-align: middle; }
@@ -763,7 +764,7 @@ const JOBS = [
 const CLIENTS = [
   ['Bookspot', 'Home since 2022. Every company event somehow ends in a sauna.', 4, '#6d28d9', 'heart', -1.5],
   ['Nordic Choice Hotels', '5 winters · 15+ hotel and resort sites', 1, '#1e3a8a', 'star', 1],
-  ['The Thief · Hotel Skt. Petri · Villa Copenhagen · At Six · Hobo', 'and the rest of the family', 5, '#0f766e', '', -0.5, true],
+  ['The Thief · Hotel Skt. Petri · Villa Copenhagen · At Six · Hobo · Nordic Light Hotel · Yasuragi · Copperhill Mountain Lodge in Åre', 'and the rest of the family', 5, '#0f766e', '', -0.5, true],
   ['Pfizer', 'Internal medical systems', 2, '#1d4ed8', '', 1.2],
   ['Janssen', 'Internal medical systems', 3, '#7f1d1d', '', -1],
   ['Destination Vemdalen', 'Web work for the ski destination', 1, '#065f46', 'mountain', 0.8],
@@ -790,10 +791,24 @@ $('#year').textContent = new Date().getFullYear();
 // Career: the run home. Oldest job at the top, each stop a harder run, Bookspot is the cabin at the bottom.
 (() => {
   const run = $('#run'), svg = run.querySelector('svg'), list = $('#run-stops');
-  const stops = JOBS.slice().reverse();
-  const RUNS = [['green', 'Green run', '#16a34a'], ['blue', 'Blue run', '#2563eb'], ['red', 'Red run', '#dc2626'], ['black', 'Black run', '#0b0d14']];
+  // Before the first job: two years of school, the beginners' slope.
+  const SCHOOL = {
+    school: true, company: 'Campus Hultsfred', title: 'Web Developer · web design and front-end development', place: 'Hultsfred',
+    text: 'Web development for the creative industries: music, film and games. Mostly practical programming, web design and front-end, plus the less glamorous bits: contract law, copyright law, online marketing and business development. In a town famous for its rock festival, so the soundtrack was never a problem.',
+  };
+  const stops = [SCHOOL, ...JOBS.slice().reverse()];
+  const RUNS = [['school', 'Ski school', '#f8fafc'], ['green', 'Green run', '#16a34a'], ['blue', 'Blue run', '#2563eb'], ['red', 'Red run', '#dc2626'], ['black', 'Black run', '#0b0d14']];
   list.innerHTML = stops.map((j, i) => {
     const home = i === stops.length - 1, [shape, label, colour] = home ? ['home', 'The cabin', ''] : RUNS[i];
+    if (j.school) {
+      return `<li class="run-stop reveal school" style="--pc:${colour}">
+      <span class="run-diff mono">${label} · 2011</span><br>
+      <span class="run-sign"><i class="pm school" aria-hidden="true"></i>${j.company}</span>
+      <div class="run-role">${j.title}</div>
+      <div class="run-when mono">2011 — 2013 · <b>2 yrs</b> · ${j.place}</div>
+      <p>${j.text}</p>
+    </li>`;
+    }
     return `<li class="run-stop reveal${home ? ' home' : ''}" style="--pc:${colour}">
       <span class="run-diff mono">${home ? `Home since ${fmtDate(j.start)}` : `${label} · ${j.start.slice(0, 4)}`}</span><br>
       <span class="run-sign"><i class="pm ${shape}" aria-hidden="true"></i>${j.company}${j.end ? '' : ' <span class="now">Now</span>'}</span>
@@ -809,7 +824,7 @@ $('#year').textContent = new Date().getFullYear();
   };
   const marker = (x, y, shape, colour) => {
     const body = shape === 'green' ? `<circle r="6.5"/>` : shape === 'black' ? `<rect x="-5.5" y="-5.5" width="11" height="11" transform="rotate(45)"/>` : `<rect x="-6" y="-6" width="12" height="12" rx="1.5"/>`;
-    return `<g transform="translate(${x},${y})"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="${colour}" stroke="rgba(255,255,255,.35)"/><g fill="#fff">${body}</g></g>`;
+    return `<g transform="translate(${x},${y})"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="${colour}" stroke="rgba(255,255,255,.35)"/><g fill="${shape === 'school' ? '#07080c' : '#fff'}">${body}</g></g>`;
   };
   // Home is a sauna: log walls, a glowing little window, a SAUNA sign, steam rolling out and a bucket by the door.
   const cabin = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})" fill="#07080c" stroke="#e2e8f0" stroke-linejoin="round" stroke-width="1.6">
