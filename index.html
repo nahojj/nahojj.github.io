@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Johan Johansson · Senior Full-Stack Engineer</title>
-<meta name="description" content="Johan Johansson, senior full-stack engineer with 13+ years in PHP, Laravel, Magento, WordPress, CakePHP, JavaScript and TypeScript. Currently building the Bookspot booking platform.">
+<meta name="description" content="Senior full-stack engineer from Sweden. 13 years of shipping, -35°C deploys, zero WordPress plugins and a dog who outranks me by the fire.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='.5' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%234ade80'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307080c'/%3E%3Cpath d='M8 48 L26 20 L36 34 L44 24 L56 48' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 28 L26 20 L31 28' fill='none' stroke='%23f8fafc' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('rm'); }</script>
 <style>
   :root {
@@ -82,7 +84,7 @@
     nav a[aria-current="true"]::after { content: "←"; font-size: .5em; color: var(--cyan); margin-left: 4px; animation: nudge 1.2s ease-in-out infinite alternate; }
     @keyframes nudge { to { transform: translateX(-6px); } }
     nav.open li { animation: menu-in .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(180ms + var(--k, 0) * 55ms); }
-    nav li:nth-child(2) { --k: 1; } nav li:nth-child(3) { --k: 2; } nav li:nth-child(4) { --k: 3; } nav li:nth-child(5) { --k: 4; } nav li:nth-child(6) { --k: 5; }
+    nav li:nth-child(2) { --k: 1; } nav li:nth-child(3) { --k: 2; } nav li:nth-child(4) { --k: 3; } nav li:nth-child(5) { --k: 4; } nav li:nth-child(6) { --k: 5; } nav li:nth-child(7) { --k: 6; }
     @keyframes menu-in { from { opacity: 0; transform: translateY(40px) skewY(4deg); filter: blur(8px); } }
     .rm nav, .rm nav.open { transition: none; animation: none; }
     .rm nav.open li { animation: none; }
@@ -437,44 +439,55 @@
     .run-stop:nth-child(odd) p { margin-left: 0; }
   }
 
-  /* clients: the cabin guestbook. An open book by the fire: my clients' names signed in different hands
-     (the notes under them are mine), and visitors can sign it too. */
-  .guestbook { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; padding: 14px; border-radius: 18px;
-    background: linear-gradient(135deg, #6b4226, #3f2416); box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 80px -30px rgba(251,146,60,.45); }
-  .gb-page { position: relative; padding: 30px 30px 26px 58px; min-height: 560px; color: #1e3a5f;
-    background: repeating-linear-gradient(transparent 0 33px, rgba(37,99,235,.16) 33px 34px) 0 22px / 100% 34px, #f6efdc; }
-  .gb-page:first-child { border-radius: 8px 2px 2px 8px; box-shadow: inset -26px 0 34px -22px rgba(0,0,0,.45); }
-  .gb-page:last-child { border-radius: 2px 8px 8px 2px; box-shadow: inset 26px 0 34px -22px rgba(0,0,0,.45); }
-  .gb-page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 42px; width: 1.5px; background: rgba(220,38,38,.35); }
-  .gb-title { margin: 0 0 4px; font: 700 2rem/1.1 "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; color: #7c2d12; }
-  .gb-sub { margin: 0 0 22px; font: 12px ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #8a6a4a; }
+  /* clients: the cabin guestbook. An open book by the fire, on a strict 32px ruling: every line of writing
+     (title, signatures, notes, the visitor's line) sits exactly on a ruled line. My clients sign in different
+     hands; the pencil notes under the names are mine, not theirs. */
+  .guestbook { --row: 32px; position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; padding: 16px 16px 22px; border-radius: 18px;
+    background: linear-gradient(135deg, #6b4226, #3f2416); box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 90px -30px rgba(251,146,60,.5); }
+  /* the ribbon bookmark */
+  .guestbook::after { content: ""; position: absolute; top: 16px; right: 22%; width: 14px; height: 130px; background: linear-gradient(#b91c1c, #7f1d1d);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+  .gb-page { position: relative; padding: var(--row) 30px var(--row) 60px; color: #1e3a5f; line-height: var(--row);
+    background:
+      repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), rgba(37,99,235,.17) calc(var(--row) - 1px) var(--row)) 0 var(--row) / 100% var(--row) no-repeat,
+      radial-gradient(120% 90% at 0% 60%, rgba(251,146,60,.13), transparent 60%),
+      #f3ead3;
+    background-size: 100% calc(100% - 2 * var(--row)), auto, auto; }
+  .gb-page:first-child { border-radius: 8px 2px 2px 8px; box-shadow: inset -28px 0 34px -24px rgba(0,0,0,.45); }
+  .gb-page:last-child { border-radius: 2px 8px 8px 2px; box-shadow: inset 28px 0 34px -24px rgba(0,0,0,.45); }
+  .gb-page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 44px; width: 1.5px; background: rgba(220,38,38,.3); }
+  .gb-title { margin: 0; font: 700 2rem/calc(2 * var(--row)) "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; color: #7c2d12; }
+  .gb-sub { margin: 0; font: italic 1.05rem/var(--row) "Noteworthy", "Comic Sans MS", cursive; color: #8a6a4a; }
   .gb-list { list-style: none; margin: 0; padding: 0; }
-  .gb-entry { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; margin-bottom: 14px; rotate: var(--r, 0deg); transform-origin: left center; }
-  .gb-sig { font-size: 1.55rem; line-height: 1.2; color: var(--ink, #1e3a8a); }
+  .gb-entry { margin: 0; }
+  .gb-sig { font-size: 1.45rem; color: var(--ink, #1e3a8a); }
   .gb-sig.f1 { font-family: "Bradley Hand", "Segoe Print", cursive; } .gb-sig.f2 { font-family: "Noteworthy", "Comic Sans MS", cursive; }
-  .gb-sig.f3 { font-family: "Marker Felt", "Chalkboard SE", "Comic Sans MS", cursive; } .gb-sig.f4 { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; font-size: 1.8rem; }
+  .gb-sig.f3 { font-family: "Marker Felt", "Chalkboard SE", "Comic Sans MS", cursive; } .gb-sig.f4 { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; font-size: 1.7rem; }
   .gb-sig.f5 { font-family: "Chalkboard SE", "Segoe Print", cursive; }
-  .gb-sig.small { font-size: 1.1rem; }
-  .gb-doodle { flex: none; width: 26px; height: 26px; color: var(--ink, #1e3a8a); opacity: .8; }
-  .gb-note { flex-basis: 100%; font: 12px ui-monospace, Menlo, monospace; color: #7c6a58; }
+  .gb-doodle { width: 22px; height: 22px; margin-left: 8px; vertical-align: -3px; color: var(--ink, #1e3a8a); opacity: .75; }
+  /* pencil notes: small handwriting, still on the ruling */
+  .gb-note { display: block; font: 1rem/var(--row) "Noteworthy", "Bradley Hand", "Comic Sans MS", cursive; color: #6b5e4f; }
   .gb-entry.visitor .gb-note::before { content: "you · "; color: #b45309; }
-  .gb-more { margin: 6px 0 0; font: italic 1.05rem "Noteworthy", "Comic Sans MS", cursive; color: #7c6a58; }
-  /* the visitor's line: write straight onto the page */
-  .gb-sign { margin-top: 22px; padding-top: 16px; border-top: 2px dashed rgba(30,58,95,.25); }
-  .gb-sign h3 { margin: 0 0 10px; font: 700 1.25rem "Bradley Hand", "Segoe Print", cursive; color: #7c2d12; }
-  .gb-sign label { display: block; font: 11px ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8a6a4a; margin-top: 10px; }
-  .gb-sign input, .gb-sign textarea { display: block; width: 100%; margin-top: 4px; padding: 4px 2px; border: 0; border-bottom: 2px solid rgba(30,58,95,.35); background: transparent; color: #1e3a8a;
-    font: 1.3rem "Bradley Hand", "Segoe Print", cursive; resize: none; outline: none; }
-  .gb-sign input:focus, .gb-sign textarea:focus { border-bottom-color: #b45309; }
-  .gb-sign button { margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 10px; background: #7c2d12; color: #f6efdc; font-weight: 700; cursor: pointer; }
-  .gb-sign button:hover { background: #9a3412; }
-  .gb-hint { margin: 10px 0 0; font: 11.5px ui-monospace, Menlo, monospace; color: #8a6a4a; }
+  .gb-more { margin: 0; font: italic 1rem/var(--row) "Noteworthy", "Comic Sans MS", cursive; color: #8a6a4a; }
+  /* the visitor's line: label and writing share a ruled line */
+  .gb-sign { margin: var(--row) 0 0; }
+  .gb-sign h3 { margin: 0; font: 700 1.2rem/var(--row) "Bradley Hand", "Segoe Print", cursive; color: #7c2d12; }
+  .gb-field { display: flex; align-items: baseline; gap: 10px; }
+  .gb-sign label { flex: none; font: 1rem/var(--row) "Noteworthy", "Comic Sans MS", cursive; color: #8a6a4a; }
+  .gb-sign input { flex: 1; min-width: 0; height: var(--row); padding: 0; border: 0; background: transparent; color: #1e3a8a; font: 1.25rem/var(--row) "Bradley Hand", "Segoe Print", cursive; outline: none; }
+  .gb-sign input:focus { box-shadow: 0 2px 0 -0.5px #b45309; }
+  .gb-sign button { display: inline-block; margin: 0; height: var(--row); padding: 0 14px; border: 2px solid #9a3412; border-radius: 6px; background: transparent; color: #9a3412;
+    font: 800 .8rem/calc(var(--row) - 4px) ui-monospace, Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; rotate: -3deg; cursor: pointer; transition: background .2s, color .2s; }
+  .gb-sign button:hover { background: #9a3412; color: #f3ead3; }
+  .gb-hint { margin: 0; font: 11.5px/var(--row) ui-monospace, Menlo, monospace; color: #8a6a4a; }
   @media (max-width: 800px) {
-    .guestbook { grid-template-columns: 1fr; padding: 10px; }
-    .gb-page { min-height: 0; padding: 26px 20px 22px 50px; }
+    .guestbook { grid-template-columns: 1fr; padding: 10px 10px 16px; }
+    .guestbook::after { right: 26px; height: 90px; top: 10px; }
+    .gb-page { padding: var(--row) 18px var(--row) 50px; }
     .gb-page::before { left: 36px; }
-    .gb-page:first-child { border-radius: 8px 8px 2px 2px; box-shadow: inset 0 -26px 34px -22px rgba(0,0,0,.45); }
-    .gb-page:last-child { border-radius: 2px 2px 8px 8px; box-shadow: inset 0 26px 34px -22px rgba(0,0,0,.45); }
+    .gb-page:first-child { border-radius: 8px 8px 2px 2px; box-shadow: inset 0 -28px 34px -24px rgba(0,0,0,.45); }
+    .gb-page:last-child { border-radius: 2px 2px 8px 8px; box-shadow: inset 0 28px 34px -24px rgba(0,0,0,.45); }
+    .gb-hint { line-height: 16px; padding: 8px 0; }
   }
 
 
@@ -500,6 +513,45 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .reveal { opacity: 1; }
+  }
+  /* true north: my values as a constellation in the site's night sky. The six stars light up and a gradient line
+     draws between them when the section arrives; hovering a rule makes its star flare */
+  .sky-code { display: block; width: 100%; height: auto; margin-top: 36px; overflow: visible; }
+  .sky-code .faint { fill: #f1f5f9; }
+  .sky-code .code-line { fill: none; stroke: url(#codegrad); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(34,211,238,.5)); }
+  .sky-code .halo { fill: url(#codehalo); opacity: .45; transition: opacity .35s, r .35s; }
+  .sky-code .core { fill: #f8fafc; }
+  .sky-code text { font: 11px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; fill: #c3c8d6; }
+  .sky-code .cstar.hot .halo { opacity: 1; r: 34px; }
+  .sky-code .cstar.hot text { fill: #fff; }
+  .js:not(.rm) .sky-code .code-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js:not(.rm) .sky-code.in .code-line { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(.6,.1,.2,1) .3s; }
+  .js:not(.rm) .sky-code .cstar { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; }
+  .js:not(.rm) .sky-code.in .cstar { opacity: 1; transform: none; transition: opacity .5s ease calc(var(--k) * 380ms + .3s), transform .7s cubic-bezier(.2,1.6,.4,1) calc(var(--k) * 380ms + .3s); }
+  .js .sky-code.reveal.in { animation: none; }
+  .code-list { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 56px; margin: 40px 0 0; padding: 0; list-style: none; }
+  .code-list li { display: flex; gap: 16px; }
+  .code-list .num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #07080c; font: 700 13px ui-monospace, Menlo, monospace;
+    background: radial-gradient(circle at 35% 30%, #fff, #a5f3fc 45%, #22d3ee 75%); box-shadow: 0 0 22px rgba(34,211,238,.45); }
+  .code-list h3 { margin: 4px 0 6px; font-size: 1.08rem; }
+  .code-list p { margin: 0; color: var(--muted); }
+  /* Shout-out styled as film end credits: role right, thanks left */
+  .credits { margin: 110px auto 0; max-width: 760px; text-align: center; }
+  .credits::before { content: ""; display: block; width: 120px; height: 1px; margin: 0 auto 34px; background: linear-gradient(90deg, transparent, #8b5cf6, #22d3ee, #4ade80, transparent); }
+  .credits-kicker { margin: 0 0 10px; color: var(--cyan); font: 500 12px ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; }
+  .credits h3 { margin: 0 0 14px; font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -.02em; }
+  .credits-lead { margin: 0 auto 38px; max-width: 560px; color: var(--muted); }
+  .credits-list { margin: 0; }
+  .credits-list div { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 9px 0; }
+  .credits-list dt { text-align: right; color: #c3c8d6; font: 500 12px/1.9 ui-monospace, Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .credits-list dd { margin: 0; text-align: left; color: var(--text); }
+  .credits-end { margin: 38px 0 0; font-weight: 600; }
+  @media (max-width: 760px) {
+    .code-list { grid-template-columns: 1fr; gap: 26px; }
+    .sky-code text { display: none; }
+    .credits { margin-top: 80px; }
+    .credits-list div { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+    .credits-list dt, .credits-list dd { text-align: center; }
   }
   /* phones: the expensive effects step down. The dock gets a solid background instead of blurring the moving page
      behind it, the glow blobs stop drifting, glowing lines lose their blur, and the neon sign keeps its flicker
@@ -540,6 +592,7 @@
         <li><a href="#story">Story</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#ai">AI</a></li>
+        <li><a href="#code">Values</a></li>
         <li><a href="#career">Career</a></li>
         <li><a href="#clients">Clients</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -672,9 +725,48 @@
     </div>
   </section>
 
+  <section id="code">
+    <div class="wrap">
+      <span class="kicker reveal">Chapter 7 · True north</span>
+      <h2 class="reveal">How I am <span class="grad-text">with people.</span></h2>
+      <p class="section-lead reveal">Up north the stars are bright enough to steer by. These six are the ones I steer by when I work with people.</p>
+      <svg class="sky-code reveal" viewBox="0 0 960 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="codegrad" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#4ade80"/></linearGradient>
+          <radialGradient id="codehalo"><stop offset="0" stop-color="#a5f3fc" stop-opacity=".9"/><stop offset=".4" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="faint star" cx="0" cy="10" r="1.6" style="--t:2s; animation-delay:-0s"/><circle class="faint star" cx="137" cy="71" r="0.9" style="--t:3s; animation-delay:-1s"/><circle class="faint star" cx="274" cy="132" r="0.9" style="--t:4s; animation-delay:-2s"/><circle class="faint star" cx="411" cy="193" r="0.9" style="--t:5s; animation-delay:-3s"/><circle class="faint star" cx="548" cy="254" r="0.9" style="--t:2s; animation-delay:-4s"/><circle class="faint star" cx="685" cy="15" r="1.6" style="--t:3s; animation-delay:-0s"/><circle class="faint star" cx="822" cy="76" r="0.9" style="--t:4s; animation-delay:-1s"/><circle class="faint star" cx="959" cy="137" r="0.9" style="--t:5s; animation-delay:-2s"/><circle class="faint star" cx="96" cy="198" r="0.9" style="--t:2s; animation-delay:-3s"/><circle class="faint star" cx="233" cy="259" r="0.9" style="--t:3s; animation-delay:-4s"/><circle class="faint star" cx="370" cy="20" r="1.6" style="--t:4s; animation-delay:-0s"/><circle class="faint star" cx="507" cy="81" r="0.9" style="--t:5s; animation-delay:-1s"/><circle class="faint star" cx="644" cy="142" r="0.9" style="--t:2s; animation-delay:-2s"/><circle class="faint star" cx="781" cy="203" r="0.9" style="--t:3s; animation-delay:-3s"/><circle class="faint star" cx="918" cy="264" r="0.9" style="--t:4s; animation-delay:-4s"/><circle class="faint star" cx="55" cy="25" r="1.6" style="--t:5s; animation-delay:-0s"/><circle class="faint star" cx="192" cy="86" r="0.9" style="--t:2s; animation-delay:-1s"/><circle class="faint star" cx="329" cy="147" r="0.9" style="--t:3s; animation-delay:-2s"/><circle class="faint star" cx="466" cy="208" r="0.9" style="--t:4s; animation-delay:-3s"/><circle class="faint star" cx="603" cy="269" r="0.9" style="--t:5s; animation-delay:-4s"/><circle class="faint star" cx="740" cy="30" r="1.6" style="--t:2s; animation-delay:-0s"/><circle class="faint star" cx="877" cy="91" r="0.9" style="--t:3s; animation-delay:-1s"/><circle class="faint star" cx="14" cy="152" r="0.9" style="--t:4s; animation-delay:-2s"/><circle class="faint star" cx="151" cy="213" r="0.9" style="--t:5s; animation-delay:-3s"/><circle class="faint star" cx="288" cy="274" r="0.9" style="--t:2s; animation-delay:-4s"/><circle class="faint star" cx="425" cy="35" r="1.6" style="--t:3s; animation-delay:-0s"/><circle class="faint star" cx="562" cy="96" r="0.9" style="--t:4s; animation-delay:-1s"/><circle class="faint star" cx="699" cy="157" r="0.9" style="--t:5s; animation-delay:-2s"/><circle class="faint star" cx="836" cy="218" r="0.9" style="--t:2s; animation-delay:-3s"/><circle class="faint star" cx="973" cy="279" r="0.9" style="--t:3s; animation-delay:-4s"/><circle class="faint star" cx="110" cy="40" r="1.6" style="--t:4s; animation-delay:-0s"/><circle class="faint star" cx="247" cy="101" r="0.9" style="--t:5s; animation-delay:-1s"/><circle class="faint star" cx="384" cy="162" r="0.9" style="--t:2s; animation-delay:-2s"/><circle class="faint star" cx="521" cy="223" r="0.9" style="--t:3s; animation-delay:-3s"/><circle class="faint star" cx="658" cy="284" r="0.9" style="--t:4s; animation-delay:-4s"/><circle class="faint star" cx="795" cy="45" r="1.6" style="--t:5s; animation-delay:-0s"/><circle class="faint star" cx="932" cy="106" r="0.9" style="--t:2s; animation-delay:-1s"/><circle class="faint star" cx="69" cy="167" r="0.9" style="--t:3s; animation-delay:-2s"/><circle class="faint star" cx="206" cy="228" r="0.9" style="--t:4s; animation-delay:-3s"/><circle class="faint star" cx="343" cy="289" r="0.9" style="--t:5s; animation-delay:-4s"/><circle class="faint star" cx="480" cy="50" r="1.6" style="--t:2s; animation-delay:-0s"/><circle class="faint star" cx="617" cy="111" r="0.9" style="--t:3s; animation-delay:-1s"/><circle class="faint star" cx="754" cy="172" r="0.9" style="--t:4s; animation-delay:-2s"/><circle class="faint star" cx="891" cy="233" r="0.9" style="--t:5s; animation-delay:-3s"/><circle class="faint star" cx="28" cy="294" r="0.9" style="--t:2s; animation-delay:-4s"/><circle class="faint star" cx="165" cy="55" r="1.6" style="--t:3s; animation-delay:-0s"/>
+        <polyline class="code-line" points="70,250 230,140 380,210 540,70 700,175 890,115" pathLength="1"/>
+        <g class="cstar" style="--k:0"><circle class="halo" cx="70" cy="250" r="22"/><circle class="core" cx="70" cy="250" r="4.5"/><text x="70" y="286" text-anchor="middle">01 · Respect</text></g><g class="cstar" style="--k:1"><circle class="halo" cx="230" cy="140" r="22"/><circle class="core" cx="230" cy="140" r="4.5"/><text x="230" y="116" text-anchor="middle">02 · Share</text></g><g class="cstar" style="--k:2"><circle class="halo" cx="380" cy="210" r="22"/><circle class="core" cx="380" cy="210" r="4.5"/><text x="380" y="246" text-anchor="middle">03 · Help</text></g><g class="cstar" style="--k:3"><circle class="halo" cx="540" cy="70" r="22"/><circle class="core" cx="540" cy="70" r="4.5"/><text x="540" y="46" text-anchor="middle">04 · Drive</text></g><g class="cstar" style="--k:4"><circle class="halo" cx="700" cy="175" r="22"/><circle class="core" cx="700" cy="175" r="4.5"/><text x="700" y="211" text-anchor="middle">05 · Talk</text></g><g class="cstar" style="--k:5"><circle class="halo" cx="890" cy="115" r="22"/><circle class="core" cx="890" cy="115" r="4.5"/><text x="890" y="91" text-anchor="middle">06 · Honesty</text></g>
+      </svg>
+      <ol class="code-list">
+        <li class="reveal" style="--d:0ms"><span class="num" aria-hidden="true">01</span><div><h3>Respect everyone on the slope</h3><p>Everyone gets the same respect, from the newest hire to the CEO to whoever just broke the build. Especially whoever just broke the build.</p></div></li>
+        <li class="reveal" style="--d:80ms"><span class="num" aria-hidden="true">02</span><div><h3>Share the good snow</h3><p>Found a shortcut, a fix or a better way? I can’t keep it to myself. You’ll hear about it, possibly twice, probably with a diagram.</p></div></li>
+        <li class="reveal" style="--d:0ms"><span class="num" aria-hidden="true">03</span><div><h3>Stop when someone falls</h3><p>Big problem or tiny one, at 23:00 or 06:00: if a teammate needs a hand, my laptop is already open. Remember the fire chapter? That one.</p></div></li>
+        <li class="reveal" style="--d:80ms"><span class="num" aria-hidden="true">04</span><div><h3>Ride like you mean it</h3><p>I’m driven, and I take the work very seriously. Sometimes that looks stern. That’s just my thinking face. I promise there’s a party going on inside.</p></div></li>
+        <li class="reveal" style="--d:0ms"><span class="num" aria-hidden="true">05</span><div><h3>Shout before you overtake</h3><p>Open communication. Every idea gets said out loud and gets a fair run, even the weird ones. The weird ones are usually the good ones.</p></div></li>
+        <li class="reveal" style="--d:80ms"><span class="num" aria-hidden="true">06</span><div><h3>Give an honest snow report</h3><p>Brutal honesty, served warm. If the run is icy, I’ll tell you straight. Then I’ll help you get down it. All for one thing: shipping at the highest level we can.</p></div></li>
+      </ol>
+      <div class="credits">
+        <p class="credits-kicker reveal">Roll the credits</p>
+        <h3 class="reveal">A big shout-out to <span class="grad-text">the crew.</span></h3>
+        <p class="credits-lead reveal">Over the years I’ve had the luck to work with fantastic people. None of these runs were solo runs. So, with love, to every one of you:</p>
+        <dl class="credits-list">
+          <div class="reveal" style="--d:0ms"><dt>Art directors</dt><dd>for making my divs look intentional</dd></div>
+          <div class="reveal" style="--d:90ms"><dt>UX &amp; UI designers</dt><dd>for every “can we move it 2px?” (you were right)</dd></div>
+          <div class="reveal" style="--d:180ms"><dt>Project managers</dt><dd>for turning “quick fix” into an actual plan</dd></div>
+          <div class="reveal" style="--d:270ms"><dt>Developers</dt><dd>for the reviews, the pairing and the late-night hotfixes</dd></div>
+          <div class="reveal" style="--d:360ms"><dt>Testers</dt><dd>for breaking it before the customers could</dd></div>
+          <div class="reveal" style="--d:450ms"><dt>Everyone else</dt><dd>sales, support, clients and whoever said “what if we tried…”</dd></div>
+        </dl>
+        <p class="credits-end reveal">Thank you. First round by the fire is on me.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="career">
     <div class="wrap">
-      <span class="kicker reveal">Chapter 7 · The road here</span>
+      <span class="kicker reveal">Chapter 8 · The road here</span>
       <h2 class="reveal">Five stops, and I'm <span class="grad-text">finally home.</span></h2>
       <p class="section-lead reveal">From pixel-pushing in Stockholm, to hotel websites in Östersund held together by WordPress, 47 plugins and hope, to medical systems in Laravel and a booking platform built remotely. Every stop went deeper into the stack, and further away from WordPress.</p>
       <div class="run" id="run">
@@ -686,7 +778,7 @@
 
   <section id="clients">
     <div class="wrap">
-      <span class="kicker reveal">Chapter 8 · Who I've built for</span>
+      <span class="kicker reveal">Chapter 9 · Who I've built for</span>
       <h2 class="reveal">Built for brands <span class="grad-text">you know.</span></h2>
       <p class="section-lead reveal">Hotel groups, pharma giants, media houses, a ski destination and a swim chain. Over 13 years they’ve all stayed at the cabin. Some even signed the guestbook before leaving.</p>
       <div class="guestbook reveal">
@@ -699,12 +791,10 @@
           <ul class="gb-list" id="gb-right" aria-live="polite"></ul>
           <p class="gb-more">…and like 100+ more, or something. The pages ran out.</p>
           <form class="gb-sign" id="gb-sign">
-            <h3>Your turn. Sign the book</h3>
-            <label for="gb-name">Name</label>
-            <input id="gb-name" name="name" maxlength="40" autocomplete="off" required>
-            <label for="gb-msg">A few words</label>
-            <textarea id="gb-msg" name="msg" rows="2" maxlength="120"></textarea>
-            <button type="submit">Sign the book</button>
+            <h3>Your turn. Sign the book:</h3>
+            <div class="gb-field"><label for="gb-name">Name:</label><input id="gb-name" name="name" maxlength="40" autocomplete="off" required></div>
+            <div class="gb-field"><label for="gb-msg">A few words:</label><input id="gb-msg" name="msg" maxlength="80" autocomplete="off"></div>
+            <button type="submit">Sign</button>
             <p class="gb-hint">No servers were harmed: your entry lives in your browser, so only you can admire it.</p>
           </form>
         </div>
@@ -760,19 +850,18 @@ const JOBS = [
   },
 ];
 // The guestbook: each client signs in their own hand. The note under each name is mine, not theirs.
-// [name, note, handwriting 1-5, ink, doodle, tilt, small]
+// [name, note, handwriting 1-5, ink, doodle]
 const CLIENTS = [
-  ['Bookspot', 'Home since 2022. Every company event somehow ends in a sauna.', 4, '#6d28d9', 'heart', -1.5],
-  ['Nordic Choice Hotels', '5 winters · 15+ hotel and resort sites', 1, '#1e3a8a', 'star', 1],
-  ['The Thief · Hotel Skt. Petri · Villa Copenhagen · At Six · Hobo · Nordic Light Hotel · Yasuragi · Copperhill Mountain Lodge in Åre', 'and the rest of the family', 5, '#0f766e', '', -0.5, true],
-  ['Pfizer', 'Internal medical systems', 2, '#1d4ed8', '', 1.2],
-  ['Janssen', 'Internal medical systems', 3, '#7f1d1d', '', -1],
-  ['Destination Vemdalen', 'Web work for the ski destination', 1, '#065f46', 'mountain', 0.8],
-  ['Mittmedia', 'Web work for the media group', 3, '#1e3a8a', '', -0.8],
-  ['Medley', 'Web work for the swim and fitness chain', 2, '#be185d', 'sun', 1],
-  ['MPYA Finans', '', 5, '#92400e', '', -1.2],
-  ['Yrkesakademin', '', 4, '#1e40af', 'snow', 0.6],
-  ['Bostad Direkt', '', 1, '#9a3412', '', -0.4],
+  ['Bookspot', 'Home since 2022. Every company event somehow ends in a sauna.', 4, '#6d28d9', 'heart'],
+  ['Nordic Choice Hotels', '5 winters, 15+ hotels: The Thief, Hotel Skt. Petri, Villa Copenhagen, At Six, Hobo, Nordic Light Hotel, Yasuragi, Copperhill in Åre…', 1, '#1e3a8a', 'star'],
+  ['Pfizer', 'Internal medical systems', 2, '#1d4ed8', ''],
+  ['Janssen', 'Internal medical systems', 3, '#7f1d1d', ''],
+  ['Destination Vemdalen', 'Web work for the ski destination', 1, '#065f46', 'mountain'],
+  ['Mittmedia', 'Web work for the media group', 3, '#1e3a8a', ''],
+  ['Medley', 'Web work for the swim and fitness chain', 2, '#be185d', 'sun'],
+  ['MPYA Finans', '', 5, '#92400e', ''],
+  ['Yrkesakademin', '', 4, '#1e40af', 'snow'],
+  ['Bostad Direkt', '', 1, '#9a3412', ''],
 ];
 
 const ym = s => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
@@ -929,13 +1018,12 @@ $('#year').textContent = new Date().getFullYear();
     sun: '<circle cx="13" cy="13" r="5"/><path d="M13,2 V5 M13,21 V24 M2,13 H5 M21,13 H24 M5,5 L7,7 M19,19 L21,21 M21,5 L19,7 M7,19 L5,21"/>',
     snow: '<path d="M13,2 V24 M3.5,7.5 L22.5,18.5 M22.5,7.5 L3.5,18.5 M10,4 L13,7 L16,4 M10,22 L13,19 L16,22"/>',
   };
-  const entry = ([name, note, hand, ink, doodle, tilt, small], visitor = false) => {
+  const entry = ([name, note, hand, ink, doodle], visitor = false) => {
     const li = document.createElement('li');
     li.className = `gb-entry${visitor ? ' visitor' : ''}`;
     li.style.setProperty('--ink', ink);
-    li.style.setProperty('--r', `${tilt}deg`);
     const sig = document.createElement('span');
-    sig.className = `gb-sig f${hand}${small ? ' small' : ''}`;
+    sig.className = `gb-sig f${hand}`;
     sig.textContent = name; // visitor text only ever goes in as text, never as HTML
     li.append(sig);
     if (DOODLES[doodle]) {
@@ -950,7 +1038,7 @@ $('#year').textContent = new Date().getFullYear();
     return li;
   };
   const left = $('#gb-left'), right = $('#gb-right');
-  CLIENTS.forEach((c, i) => (i < 6 ? left : right).append(entry(c)));
+  CLIENTS.forEach((c, i) => (i < 5 ? left : right).append(entry(c)));
 
   // Visitors' signatures stay in their own browser (localStorage): the site has no backend, by design.
   const KEY = 'jj-guestbook';
@@ -962,15 +1050,15 @@ $('#year').textContent = new Date().getFullYear();
     }
   };
   const INKS = ['#1e3a8a', '#7f1d1d', '#065f46', '#6d28d9', '#9a3412'];
-  const show = v => right.append(entry([v.name, v.msg, v.hand, v.ink, '', v.tilt], true));
+  const show = v => right.append(entry([v.name, v.msg, v.hand, v.ink, ''], true));
   load().forEach(show);
   $('#gb-sign').addEventListener('submit', e => {
     e.preventDefault();
-    const name = $('#gb-name').value.trim().slice(0, 40), msg = $('#gb-msg').value.trim().slice(0, 120);
+    const name = $('#gb-name').value.trim().slice(0, 40), msg = $('#gb-msg').value.trim().slice(0, 80);
     if (!name) {
       return;
     }
-    const v = { name, msg, hand: 1 + Math.floor(Math.random() * 5), ink: INKS[Math.floor(Math.random() * INKS.length)], tilt: +(Math.random() * 3 - 1.5).toFixed(1) };
+    const v = { name, msg, hand: 1 + Math.floor(Math.random() * 5), ink: INKS[Math.floor(Math.random() * INKS.length)] };
     const all = load().concat(v).slice(-20);
     try {
       localStorage.setItem(KEY, JSON.stringify(all));
@@ -1021,6 +1109,15 @@ $('#year').textContent = new Date().getFullYear();
     }
   });
   io.observe(log);
+})();
+
+// True north: hovering a value makes its star flare in the constellation
+(() => {
+  const stars = document.querySelectorAll('.sky-code .cstar');
+  document.querySelectorAll('.code-list li').forEach((li, i) => {
+    li.addEventListener('pointerenter', () => stars[i].classList.add('hot'));
+    li.addEventListener('pointerleave', () => stars[i].classList.remove('hot'));
+  });
 })();
 
 // Reveal on scroll + counters
