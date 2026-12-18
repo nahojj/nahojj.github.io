@@ -517,6 +517,13 @@
     .scene .spark { display: none; }
   }
   .tech-title.offscreen, .tech-title.offscreen .ch { animation-play-state: paused !important; }
+  /* desktop: each chapter's text and scene share one vertical centre, and a chapter never grows taller than
+     1100px, so on tall screens they stay side by side instead of drifting to opposite ends */
+  @media (min-width: 901px) {
+    .story-step { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: min(100vh, 1100px); padding-block: 120px; }
+    .story-step > .scene.act { inset: 50% 0 auto auto; translate: 0 -50%; }
+    .story-step > .kit { top: 50%; bottom: auto; translate: 0 -50%; }
+  }
 </style>
 </head>
 <body>
